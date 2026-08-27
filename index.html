@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Decree - Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa7c11;
+      --black-bg: #0a0a0c;
+      --black-card: #121216;
+      --wax-red: #8b0000;
+      --wax-shadow: #5c0000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #181820 0%, var(--black-bg) 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Amiri', 'Reem Kufi', serif;
+      color: var(--gold-light);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Language Switcher */
+    .lang-toggle-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+      background: rgba(18, 18, 22, 0.85);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: 'Cinzel', 'Reem Kufi', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .lang-toggle-btn:hover {
+      background: var(--gold-primary);
+      color: #0a0a0c;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Envelope Visual */
+    .envelope-container {
+      position: relative;
+      width: 340px;
+      height: 230px;
+      background: linear-gradient(135deg, #18181f 0%, #0c0c0e 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 0 15px rgba(212, 175, 55, 0.25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 170px solid transparent;
+      border-right: 170px solid transparent;
+      border-top: 130px solid #141419;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8));
+      transform-origin: top;
+      transition: transform 0.8s ease;
+      z-index: 1;
+    }
+
+    .envelope-flap::after {
+      content: '';
+      position: absolute;
+      top: -130px;
+      left: -170px;
+      width: 0;
+      height: 0;
+      border-left: 170px solid transparent;
+      border-right: 170px solid transparent;
+      border-top: 130px solid transparent;
+      border-top-color: var(--gold-primary);
+      opacity: 0.4;
+    }
+
+    /* 3D Wax Seal */
+    .wax-seal {
+      position: absolute;
+      z-index: 3;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 30% 30%, #a80000, var(--wax-red) 60%, var(--wax-shadow) 100%);
+      border-radius: 50%;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.8), inset 0 -3px 6px rgba(0,0,0,0.5), inset 0 3px 6px rgba(255,255,255,0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border: 2px dashed rgba(212, 175, 55, 0.6);
+      border-radius: 50%;
+    }
+
+    .seal-heart {
+      font-size: 26px;
+      color: var(--gold-primary);
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+    }
+
+    .wax-seal:hover {
+      transform: scale(1.08);
+    }
+
+    .royal-hint {
+      position: absolute;
+      bottom: -45px;
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+    }
+
+    /* Royal Card */
+    .royal-card {
+      display: none;
+      opacity: 0;
+      width: 90%;
+      max-width: 580px;
+      background: linear-gradient(145deg, #141419 0%, var(--black-card) 100%);
+      border: 2px solid var(--gold-primary);
+      outline: 1px solid var(--gold-dark);
+      outline-offset: -8px;
+      padding: 45px 30px;
+      margin: 40px 0 80px;
+      border-radius: 4px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.95), inset 0 0 40px rgba(212, 175, 55, 0.1);
+      text-align: center;
+      position: relative;
+      transition: all 1s ease;
+      transform: translateY(30px);
+    }
+
+    .crest {
+      font-size: 2.2rem;
+      color: var(--gold-primary);
+      margin-bottom: 5px;
+    }
+
+    .royal-title {
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      font-family: 'Reem Kufi', sans-serif;
+    }
+
+    /* Bride & Groom Emoji Emblem */
+    .couple-emblem {
+      width: 140px;
+      height: 90px;
+      margin: 15px auto 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 3rem;
+      border-radius: 45px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, rgba(18, 18, 22, 0) 70%);
+      border: 1px solid var(--gold-primary);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .script-names {
+      font-family: 'Amiri', serif;
+      font-size: 3.5rem;
+      color: var(--gold-light);
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+      margin: 10px 0;
+      line-height: 1.2;
+    }
+
+    .decree-text {
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    /* Countdown */
+    .royal-timer {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 15px 0;
+    }
+
+    .timer-unit {
+      min-width: 60px;
+    }
+
+    .timer-unit .num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      display: block;
+    }
+
+    .timer-unit label {
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.7;
+    }
+
+    /* Visual Interactive Calendar Grid for October 2026 */
+    .calendar-container {
+      max-width: 300px;
+      margin: 20px auto 15px;
+      border: 1px solid var(--gold-dark);
+      background: rgba(10, 10, 12, 0.9);
+      border-radius: 6px;
+      padding: 15px;
+      box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.05);
+    }
+
+    .calendar-month {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .calendar-days-header,
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    .calendar-days-header {
+      color: var(--gold-light);
+      opacity: 0.6;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .calendar-day {
+      padding: 6px 0;
+      color: var(--gold-light);
+      opacity: 0.8;
+      border-radius: 3px;
+    }
+
+    .calendar-day.empty {
+      visibility: hidden;
+    }
+
+    /* Highlighted Wedding Day */
+    .calendar-day.highlight {
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 100%);
+      color: #0a0a0c;
+      font-weight: bold;
+      opacity: 1;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+      transform: scale(1.15);
+      border-radius: 50%;
+    }
+
+    .details-block {
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      line-height: 2;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .details-block strong {
+      color: var(--gold-primary);
+    }
+
+    .location-details {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .location-text {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .map-btn {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .map-btn:hover {
+      background: var(--gold-primary);
+      color: #0a0a0c;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Add to Calendar Button */
+    .calendar-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      background: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      padding: 10px 20px;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .calendar-btn:hover {
+      background: var(--gold-primary);
+      color: #0a0a0c;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Message Form */
+    .royal-rsvp {
+      max-width: 380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .royal-rsvp input,
+    .royal-rsvp select,
+    .royal-rsvp textarea {
+      background: rgba(10, 10, 12, 0.85);
+      border: 1px solid var(--gold-dark);
+      color: var(--gold-light);
+      padding: 12px;
+      font-size: 0.85rem;
+      outline: none;
+      text-align: center;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .royal-rsvp select {
+      cursor: pointer;
+      text-align-last: center;
+    }
+
+    .royal-rsvp select option {
+      background: #121216;
+      color: var(--gold-light);
+    }
+
+    .royal-rsvp textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .royal-rsvp input::placeholder,
+    .royal-rsvp textarea::placeholder {
+      color: rgba(243, 229, 171, 0.5);
+    }
+
+    .royal-rsvp input:focus,
+    .royal-rsvp select:focus,
+    .royal-rsvp textarea:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Dynamic Guest Count Field Wrapper */
+    .guest-count-group {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.4s ease;
+    }
+
+    .royal-btn {
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 100%);
+      color: #0a0a0c;
+      border: none;
+      padding: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .royal-btn:hover {
+      background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 100%);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    }
+
+    /* English / LTR Styles */
+    body.ltr {
+      direction: ltr;
+      font-family: 'Cinzel', serif;
+    }
+
+    body.ltr .royal-title {
+      font-family: 'Cinzel', serif;
+    }
+
+    body.ltr .script-names {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    body.ltr .lang-toggle-btn {
+      left: auto;
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="lang-toggle-btn" id="langToggle">English</button>
+
+  <!-- Envelope -->
+  <div class="envelope-container" id="envelopeContainer">
+    <div class="envelope-flap" id="envelopeFlap"></div>
+    <div class="wax-seal">
+      <span class="seal-heart">♥</span>
+    </div>
+    <p class="royal-hint" id="envelopeHint">افتح الختم للاطلاع على الدعوة الملكية</p>
+  </div>
+
+  <!-- Royal Card -->
+  <div class="royal-card" id="royalCard">
+    <div class="crest">♛</div>
+    <div class="royal-title" id="royalTitle">دعوة ملكية</div>
+    
+    <!-- Bride and Groom Emoji Emblem -->
+    <div class="couple-emblem">👰‍♀️🤵‍♂️</div>
+
+    <div class="script-names" id="coupleNames">سمية و هيثم</div>
+    <p class="decree-text" id="decreeText">يتشرفون بدعوتكم لحضور حفل زفافهم السعيد</p>
+
+    <div class="royal-timer">
+      <div class="timer-unit"><span class="num" id="days">00</span><label id="lblDays">أيام</label></div>
+      <div class="timer-unit"><span class="num" id="hours">00</span><label id="lblHours">ساعات</label></div>
+      <div class="timer-unit"><span class="num" id="minutes">00</span><label id="lblMins">دقائق</label></div>
+      <div class="timer-unit"><span class="num" id="seconds">00</span><label id="lblSecs">ثواني</label></div>
+    </div>
+
+    <!-- Visual Calendar for October 2026 -->
+    <div class="calendar-container">
+      <div class="calendar-month" id="calMonth">أكتوبر ٢٠٢٦</div>
+      <div class="calendar-days-header" id="calHeader">
+        <span>أ</span><span>إ</span><span>ث</span><span>أ</span><span>خ</span><span>ج</span><span>س</span>
+      </div>
+      <div class="calendar-grid">
+        <span class="calendar-day empty"></span>
+        <span class="calendar-day empty"></span>
+        <span class="calendar-day empty"></span>
+        <span class="calendar-day empty"></span>
+        <span class="calendar-day">1</span>
+        <span class="calendar-day">2</span>
+        <span class="calendar-day">3</span>
+        <span class="calendar-day">4</span>
+        <span class="calendar-day">5</span>
+        <span class="calendar-day">6</span>
+        <span class="calendar-day">7</span>
+        <span class="calendar-day">8</span>
+        <span class="calendar-day">9</span>
+        <span class="calendar-day">10</span>
+        <span class="calendar-day">11</span>
+        <span class="calendar-day highlight">12</span>
+        <span class="calendar-day">13</span>
+        <span class="calendar-day">14</span>
+        <span class="calendar-day">15</span>
+        <span class="calendar-day">16</span>
+        <span class="calendar-day">17</span>
+        <span class="calendar-day">18</span>
+        <span class="calendar-day">19</span>
+        <span class="calendar-day">20</span>
+        <span class="calendar-day">21</span>
+        <span class="calendar-day">22</span>
+        <span class="calendar-day">23</span>
+        <span class="calendar-day">24</span>
+        <span class="calendar-day">25</span>
+        <span class="calendar-day">26</span>
+        <span class="calendar-day">27</span>
+        <span class="calendar-day">28</span>
+        <span class="calendar-day">29</span>
+        <span class="calendar-day">30</span>
+        <span class="calendar-day">31</span>
+      </div>
+    </div>
+
+    <!-- Add to Calendar Button -->
+    <a id="calendarBtn" class="calendar-btn" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Soumaya+%26+Haitham+Wedding&dates=20261012T190000Z/20261012T220000Z&details=Wedding+Celebration&location=Le+Ciel+Hotel%2C+7+Abd+El-Wahab+El-Qady%2C+Nasr+City%2C+Cairo">
+      📅 إضافة للتقويم
+    </a>
+
+    <div class="details-block" id="detailsBlock">
+      <p><strong id="lblTime">الوقت:</strong> <span id="valTime">السابعة مساءً</span></p>
+      <p style="margin-top: 10px;"><strong id="lblVenue">المكان:</strong> <span id="valVenue">فندق لو سيل (Le Ciel Hotel)</span></p>
+      <div class="location-details">
+        <span class="location-text" id="valAddress">٧ شارع عبد الوهاب القاضي، طريق صلاح سالم، مدينة نصر، القاهرة</span>
+        <a class="map-btn" id="btnMap" target="_blank" href="https://maps.google.com/?q=Le+Ciel+Hotel+Nasr+City+Cairo">📍 فتح الموقع على الخريطة</a>
+      </div>
+    </div>
+
+    <!-- Active Formspree Integration with RSVP Attendance Confirmation -->
+    <form class="royal-rsvp" action="https://formspree.io/f/xljerlvq" method="POST">
+      <input type="hidden" name="_subject" value="New Wedding RSVP Message!">
+      <input type="text" name="guest_name" id="inputName" placeholder="الاسم الكريم" required>
+      
+      <!-- Attendance Selection Dropdown -->
+      <select name="attendance_status" id="selectAttendance" required>
+        <option value="" disabled selected id="optAttendanceDefault">-- تأكيد الحضور --</option>
+        <option value="Will Attend" id="optAttendYes">يشرفني الحضور</option>
+        <option value="Apologize" id="optAttendNo">أعتذر عن الحضور</option>
+      </select>
+
+      <!-- Conditional Guest Count Field -->
+      <div class="guest-count-group" id="guestCountGroup">
+        <input type="number" name="guest_count" id="inputGuestCount" placeholder="عدد الحضور" min="1" max="10">
+      </div>
+
+      <textarea name="guest_message" id="inputMsg" placeholder="اترك كلمة للعروسين..." required></textarea>
+      <button type="submit" class="royal-btn" id="btnSubmit">إرسال الرسالة</button>
+    </form>
+  </div>
+
+  <script>
+    const i18n = {
+      ar: {
+        langBtn: "English",
+        envelopeHint: "افتح الختم للاطلاع على الدعوة الملكية",
+        royalTitle: "دعوة ملكية",
+        coupleNames: "سمية و هيثم",
+        decreeText: "يتشرفون بدعوتكم لحضور حفل زفافهم السعيد",
+        lblDays: "أيام",
+        lblHours: "ساعات",
+        lblMins: "دقائق",
+        lblSecs: "ثواني",
+        calMonth: "أكتوبر ٢٠٢٦",
+        calHeader: "<span>أ</span><span>إ</span><span>ث</span><span>أ</span><span>خ</span><span>ج</span><span>س</span>",
+        calendarBtn: "📅 إضافة للتقويم",
+        lblTime: "الوقت:",
+        valTime: "السابعة مساءً",
+        lblVenue: "المكان:",
+        valVenue: "فندق لو سيل (Le Ciel Hotel)",
+        valAddress: "٧ شارع عبد الوهاب القاضي، طريق صلاح سالم، مدينة نصر، القاهرة",
+        btnMap: "📍 فتح الموقع على الخريطة",
+        inputName: "الاسم الكريم",
+        optAttendanceDefault: "-- تأكيد الحضور --",
+        optAttendYes: "يشرفني الحضور",
+        optAttendNo: "أعتذر عن الحضور",
+        inputGuestCount: "عدد الحضور",
+        inputMsg: "اترك كلمة للعروسين...",
+        btnSubmit: "إرسال الرسالة"
+      },
+      en: {
+        langBtn: "العربية",
+        envelopeHint: "Break Seal To Open Decree",
+        royalTitle: "Royal Summons",
+        coupleNames: "Soumaya & Haitham",
+        decreeText: "Request the honor of your presence at their Royal Matrimony",
+        lblDays: "Days",
+        lblHours: "Hours",
+        lblMins: "Mins",
+        lblSecs: "Secs",
+        calMonth: "October 2026",
+        calHeader: "<span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>",
+        calendarBtn: "📅 Add to Google Calendar",
+        lblTime: "TIME:",
+        valTime: "Seven O'Clock in the Evening",
+        lblVenue: "VENUE:",
+        valVenue: "Le Ciel Hotel",
+        valAddress: "7 Abd El-Wahab El-Qady, Salah Salem St, Nasr City, Cairo",
+        btnMap: "📍 Open Location on Maps",
+        inputName: "YOUR NOBLE NAME",
+        optAttendanceDefault: "-- CONFIRM ATTENDANCE --",
+        optAttendYes: "Joyfully Accepts (Will Attend)",
+        optAttendNo: "Regretfully Declines (Apologize)",
+        inputGuestCount: "Number of Guests",
+        inputMsg: "LEAVE A MESSAGE FOR THE BRIDE & GROOM...",
+        btnSubmit: "SEND MESSAGE"
+      }
+    };
+
+    let currentLang = 'ar';
+    const langToggleBtn = document.getElementById('langToggle');
+
+    function updateLanguage(lang) {
+      currentLang = lang;
+      const data = i18n[lang];
+
+      if (lang === 'ar') {
+        document.body.classList.remove('ltr');
+        document.documentElement.setAttribute('dir', 'rtl');
+        document.documentElement.setAttribute('lang', 'ar');
+      } else {
+        document.body.classList.add('ltr');
+        document.documentElement.setAttribute('dir', 'ltr');
+        document.documentElement.setAttribute('lang', 'en');
+      }
+
+      langToggleBtn.innerText = data.langBtn;
+      document.getElementById('envelopeHint').innerText = data.envelopeHint;
+      document.getElementById('royalTitle').innerText = data.royalTitle;
+      document.getElementById('coupleNames').innerText = data.coupleNames;
+      document.getElementById('decreeText').innerText = data.decreeText;
+
+      document.getElementById('lblDays').innerText = data.lblDays;
+      document.getElementById('lblHours').innerText = data.lblHours;
+      document.getElementById('lblMins').innerText = data.lblMins;
+      document.getElementById('lblSecs').innerText = data.lblSecs;
+
+      document.getElementById('calMonth').innerText = data.calMonth;
+      document.getElementById('calHeader').innerHTML = data.calHeader;
+      document.getElementById('calendarBtn').innerText = data.calendarBtn;
+
+      document.getElementById('lblTime').innerText = data.lblTime;
+      document.getElementById('valTime').innerText = data.valTime;
+      document.getElementById('lblVenue').innerText = data.lblVenue;
+      document.getElementById('valVenue').innerText = data.valVenue;
+      document.getElementById('valAddress').innerText = data.valAddress;
+      document.getElementById('btnMap').innerText = data.btnMap;
+
+      document.getElementById('inputName').placeholder = data.inputName;
+      document.getElementById('optAttendanceDefault').innerText = data.optAttendanceDefault;
+      document.getElementById('optAttendYes').innerText = data.optAttendYes;
+      document.getElementById('optAttendNo').innerText = data.optAttendNo;
+      document.getElementById('inputGuestCount').placeholder = data.inputGuestCount;
+      document.getElementById('inputMsg').placeholder = data.inputMsg;
+      document.getElementById('btnSubmit').innerText = data.btnSubmit;
+    }
+
+    langToggleBtn.addEventListener('click', () => {
+      const nextLang = currentLang === 'ar' ? 'en' : 'ar';
+      updateLanguage(nextLang);
+    });
+
+    // Attendance dropdown logic to trigger Guest Count field
+    const selectAttendance = document.getElementById('selectAttendance');
+    const guestCountGroup = document.getElementById('guestCountGroup');
+    const inputGuestCount = document.getElementById('inputGuestCount');
+
+    selectAttendance.addEventListener('change', (e) => {
+      if (e.target.value === 'Will Attend') {
+        guestCountGroup.style.display = 'flex';
+        inputGuestCount.setAttribute('required', 'required');
+      } else {
+        guestCountGroup.style.display = 'none';
+        inputGuestCount.removeAttribute('required');
+        inputGuestCount.value = '';
+      }
+    });
+
+    // Envelope Interactive Logic
+    const envelopeContainer = document.getElementById('envelopeContainer');
+    const envelopeFlap = document.getElementById('envelopeFlap');
+    const royalCard = document.getElementById('royalCard');
+
+    envelopeContainer.addEventListener('click', () => {
+      envelopeFlap.style.transform = 'rotateX(180deg)';
+
+      setTimeout(() => {
+        envelopeContainer.style.opacity = '0';
+        envelopeContainer.style.transform = 'scale(0.8)';
+        
+        setTimeout(() => {
+          envelopeContainer.style.display = 'none';
+          royalCard.style.display = 'block';
+          
+          setTimeout(() => {
+            royalCard.style.opacity = '1';
+            royalCard.style.transform = 'translateY(0)';
+          }, 50);
+        }, 600);
+      }, 500);
+    });
+
+    // Target Date: October 12, 2026 at 7:00 PM (19:00:00)
+    const eventTime = new Date("October 12, 2026 19:00:00").getTime();
+    
+    const runTimer = () => {
+      const now = new Date().getTime();
+      const diff = eventTime - now;
+
+      if (diff > 0) {
+        document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+      } else {
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+      }
+    };
+
+    setInterval(runTimer, 1000);
+    runTimer();
+  </script>
+
+</body>
+</html>
